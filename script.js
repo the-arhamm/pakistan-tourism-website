@@ -1,0 +1,171 @@
+// Visit Pakistan
+// Plain JavaScript. No libraries.
+// Three jobs: dark mode, mobile menu, destination search, form checks.
+
+(function () {
+  "use strict";
+
+  // Dark mode. The choice is remembered for the next visit.
+  var themeButton = document.getElementById("themeButton");
+
+  function setTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+    themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+    try {
+      localStorage.setItem("visit-pakistan-theme", isDark ? "dark" : "light");
+    } catch (e) {
+      // Storage can be blocked in some browsers. The toggle still works.
+    }
+  }
+
+  var savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("visit-pakistan-theme");
+  } catch (e) {
+    savedTheme = null;
+  }
+  setTheme(savedTheme === "dark");
+
+  themeButton.addEventListener("click", function () {
+    setTheme(!document.body.classList.contains("dark"));
+  });
+
+  // Mobile menu.
+  var menuButton = document.getElementById("menuButton");
+  var mainNav = document.getElementById("mainNav");
+
+  menuButton.addEventListener("click", function () {
+    var isOpen = mainNav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  // Close the menu after tapping a link, so the section is visible.
+  var navLinks = mainNav.querySelectorAll("a");
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      mainNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Destination search. Matches the place name and the region.
+  var searchInput = document.getElementById("searchInput");
+  var cards = document.querySelectorAll("#cards .card");
+  var resultCount = document.getElementById("resultCount");
+  var noResults = document.getElementById("noResults");
+
+  function filterCards() {
+    var query = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+
+    cards.forEach(function (card) {
+      var name = card.getAttribute("data-name") || "";
+      var region = card.getAttribute("data-region") || "";
+      var matches = query === "" ||
+        name.indexOf(query) !== -1 ||
+        region.indexOf(query) !== -1;
+
+      card.hidden = !matches;
+      if (matches) {
+        shown += 1;
+      }
+    });
+
+    resultCount.textContent = shown === cards.length
+      ? "Showing all " + shown + " places"
+      : "Showing " + shown + " of " + cards.length + " places";
+    noResults.hidden = shown !== 0;
+  }
+
+  searchInput.addEventListener("input", filterCards);
+  filterCards();
+
+  // Contact form checks.
+  var form = document.getElementById("contactForm");
+  var success = document.getElementById("formSuccess");
+
+  var fields = [
+    {
+      input: document.getElementById("nameInput"),
+      error: document.getElementById("nameError"),
+      check: function (value) {
+        return value.trim().length >= 2 ? "" : "Please write your name.";
+      }
+    },
+    {
+      input: document.getElementById("emailInput"),
+      error: document.getElementById("emailError"),
+      check: function (value) {
+        var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return pattern.test(value.trim()) ? "" : "Please write a valid email address.";
+      }
+    },
+    {
+      input: document.getElementById("placeInput"),
+      error: document.getElementById("placeError"),
+      check: function (value) {
+        return value !== "" ? "" : "Please choose a place.";
+      }
+    },
+    {
+      input: document.getElementById("messageInput"),
+      error: document.getElementById("messageError"),
+      check: function (value) {
+        return value.trim().length >= 10
+          ? ""
+          : "Please write a short message, at least 10 characters.";
+      }
+    }
+  ];
+
+  function checkField(field) {
+    var message = field.check(field.input.value);
+    field.error.textContent = message;
+    field.input.classList.toggle("invalid", message !== "");
+    return message === "";
+  }
+
+  // Clear the error as soon as the person starts fixing the field.
+  fields.forEach(function (field) {
+    field.input.addEventListener("input", function () {
+      if (field.error.textContent !== "") {
+        checkField(field);
+      }
+    });
+    field.input.addEventListener("change", function () {
+      if (field.error.textContent !== "") {
+        checkField(field);
+      }
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    success.hidden = true;
+
+    var allValid = true;
+    var firstInvalid = null;
+
+    fields.forEach(function (field) {
+      if (!checkField(field)) {
+        allValid = false;
+        if (!firstInvalid) {
+          firstInvalid = field.input;
+        }
+      }
+    });
+
+    if (!allValid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    var name = document.getElementById("nameInput").value.trim();
+    var place = document.getElementById("placeInput").value;
+
+    success.textContent = "Thank you, " + name + ". Your message about " +
+      place + " has been noted. We will reply to your email soon.";
+    success.hidden = false;
+    form.reset();
+  });
+})();

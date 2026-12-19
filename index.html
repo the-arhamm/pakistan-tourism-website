@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Pakistan - Mountains, Valleys and Old Towns</title>
+  <meta name="description" content="A simple guide to Pakistan's best known mountain destinations. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows and Murree.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Visit<span>Pakistan</span></a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#destinations">Destinations</a>
+      <a href="#trip-plan">Trip Plan</a>
+      <a href="#tips">Travel Tips</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-button" id="themeButton" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-tag">Northern Pakistan</p>
+        <h1>Mountains that stay with you long after the trip ends.</h1>
+        <p class="hero-intro">
+          Pakistan's north is full of high peaks, cold rivers and quiet valleys.
+          This page is a short guide to six places worth seeing, with the best
+          time to go and a simple three day plan for Hunza.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#destinations">See destinations</a>
+          <a class="button button-ghost" href="#trip-plan">3 day Hunza plan</a>
+        </div>
+      </div>
+
+      <div class="hero-scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-mid"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="river"></div>
+      </div>
+    </section>
+
+    <section class="section" id="destinations">
+      <div class="section-head">
+        <h2>Destinations</h2>
+        <p>Six places, each with its own feel. Search by name or region.</p>
+      </div>
+
+      <div class="filter-row">
+        <label class="visually-hidden" for="searchInput">Search destinations</label>
+        <input type="search" id="searchInput" placeholder="Search Hunza, Gilgit-Baltistan, Khyber Pakhtunkhwa...">
+        <p class="result-count" id="resultCount"></p>
+      </div>
+
+      <div class="cards" id="cards">
+
+        <article class="card" data-name="hunza" data-region="gilgit-baltistan">
+          <div class="card-art art-hunza"><span>Hunza</span></div>
+          <div class="card-body">
+            <h3>Hunza</h3>
+            <p class="card-region">Gilgit-Baltistan</p>
+            <p>
+              A green valley under Rakaposhi and Ultar Sar. Karimabad is the main
+              town, with Baltit Fort above it and apricot trees in every village.
+              Attabad Lake sits further up the road, bright blue and very cold.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> April to October. Cherry blossom in spring, gold leaves in autumn.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="skardu" data-region="gilgit-baltistan">
+          <div class="card-art art-skardu"><span>Skardu</span></div>
+          <div class="card-body">
+            <h3>Skardu</h3>
+            <p class="card-region">Gilgit-Baltistan</p>
+            <p>
+              The gateway to K2 and the big Karakoram treks. Shangrila Lake,
+              Upper Kachura Lake and the cold desert of Katpana are all a short
+              drive from town. The Indus runs wide and grey here.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> May to September. Winters are long and hard.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="swat" data-region="khyber pakhtunkhwa">
+          <div class="card-art art-swat"><span>Swat</span></div>
+          <div class="card-body">
+            <h3>Swat</h3>
+            <p class="card-region">Khyber Pakhtunkhwa</p>
+            <p>
+              Green hills, pine forests and the Swat River running through it all.
+              Mingora is the busy centre. Kalam and Malam Jabba are where people
+              go for snow, chairlifts and quieter mornings.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> March to October. Snow in Malam Jabba from December to February.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa">
+          <div class="card-art art-naran"><span>Naran</span></div>
+          <div class="card-body">
+            <h3>Naran and Kaghan</h3>
+            <p class="card-region">Khyber Pakhtunkhwa</p>
+            <p>
+              One long valley road along the Kunhar River. Lake Saif-ul-Malook is
+              the famous stop, a jeep ride above Naran. Babusar Top at the end
+              of the valley looks down on both sides of the range.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> June to September. The road closes in heavy snow.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan">
+          <div class="card-art art-fairy"><span>Fairy Meadows</span></div>
+          <div class="card-body">
+            <h3>Fairy Meadows</h3>
+            <p class="card-region">Gilgit-Baltistan</p>
+            <p>
+              A grassy clearing facing the north face of Nanga Parbat. Getting
+              there means a jeep ride from Raikot Bridge, then a walk of about
+              three hours. The view at sunrise makes the walk worth it.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> June to September, when the track is open.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="murree" data-region="punjab">
+          <div class="card-art art-murree"><span>Murree</span></div>
+          <div class="card-body">
+            <h3>Murree</h3>
+            <p class="card-region">Punjab</p>
+            <p>
+              The old hill station above Islamabad, about an hour and a half by
+              road. Mall Road, pine trees and cool air. It gets crowded on
+              weekends, so weekdays are calmer. Patriata chairlift is nearby.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> All year. Snow in January, mild summers.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="no-results" id="noResults" hidden>
+        No place matches that search. Try Hunza, Swat or Gilgit-Baltistan.
+      </p>
+    </section>
+
+    <section class="section section-alt" id="trip-plan">
+      <div class="section-head">
+        <h2>Three days in Hunza</h2>
+        <p>A relaxed plan based in Karimabad. No rushing, one main thing a day.</p>
+      </div>
+
+      <div class="days">
+        <article class="day">
+          <p class="day-label">Day 1</p>
+          <h3>Karimabad and Baltit Fort</h3>
+          <ul>
+            <li>Arrive and settle in. Tea with a view of Rakaposhi.</li>
+            <li>Walk up to Baltit Fort in the afternoon.</li>
+            <li>Evening stroll through Karimabad bazaar.</li>
+            <li>Sunset from Duikar viewpoint if the sky is clear.</li>
+          </ul>
+        </article>
+
+        <article class="day">
+          <p class="day-label">Day 2</p>
+          <h3>Attabad Lake and Passu</h3>
+          <ul>
+            <li>Drive up the Karakoram Highway to Attabad Lake.</li>
+            <li>Boat ride on the lake. The water is cold even in summer.</li>
+            <li>Continue to Passu for the suspension bridge and the Passu Cones.</li>
+            <li>Back to Karimabad by evening.</li>
+          </ul>
+        </article>
+
+        <article class="day">
+          <p class="day-label">Day 3</p>
+          <h3>Altit and the old villages</h3>
+          <ul>
+            <li>Visit Altit Fort and the old village lanes below it.</li>
+            <li>Apricot juice and local food in a small cafe.</li>
+            <li>Buy dried apricots and walnuts for the road.</li>
+            <li>Start the drive back after lunch.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="section-head">
+        <h2>Travel tips</h2>
+        <p>Small things that make northern trips easier.</p>
+      </div>
+
+      <div class="tips">
+        <article class="tip">
+          <h3>Carry cash</h3>
+          <p>Cards work in big towns only. Small hotels and jeep drivers take cash.</p>
+        </article>
+        <article class="tip">
+          <h3>Keep buffer days</h3>
+          <p>Mountain roads close for landslides and weather. One spare day saves the whole plan.</p>
+        </article>
+        <article class="tip">
+          <h3>Dress in layers</h3>
+          <p>Days can be warm and nights near freezing, even in June. A warm jacket is not optional.</p>
+        </article>
+        <article class="tip">
+          <h3>Respect local customs</h3>
+          <p>Dress modestly in villages and ask before taking photos of people.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="section-head">
+        <h2>Ask about a trip</h2>
+        <p>Planning a visit and not sure where to start. Send a message.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="nameInput">Your name</label>
+          <input type="text" id="nameInput" name="name" placeholder="Full name">
+          <p class="error" id="nameError"></p>
+        </div>
+
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input type="email" id="emailInput" name="email" placeholder="you@example.com">
+          <p class="error" id="emailError"></p>
+        </div>
+
+        <div class="field">
+          <label for="placeInput">Where do you want to go</label>
+          <select id="placeInput" name="place">
+            <option value="">Choose a place</option>
+            <option>Hunza</option>
+            <option>Skardu</option>
+            <option>Swat</option>
+            <option>Naran and Kaghan</option>
+            <option>Fairy Meadows</option>
+            <option>Murree</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="error" id="placeError"></p>
+        </div>
+
+        <div class="field">
+          <label for="messageInput">Message</label>
+          <textarea id="messageInput" name="message" rows="4" placeholder="When are you travelling, and how many people"></textarea>
+          <p class="error" id="messageError"></p>
+        </div>
+
+        <button class="button button-primary" type="submit">Send message</button>
+        <p class="success" id="formSuccess" hidden></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Visit Pakistan. A small guide made with plain HTML, CSS and JavaScript.</p>
+    <p>Built by Arham Naeem, Faisalabad, Pakistan.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
