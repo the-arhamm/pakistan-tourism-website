@@ -1,6 +1,7 @@
 // Visit Pakistan
 // Plain JavaScript. No libraries.
-// Three jobs: dark mode, mobile menu, destination search, form checks.
+// Jobs: dark mode, mobile menu, destination search and season filter,
+// back to top button, form checks.
 
 (function () {
   "use strict";
@@ -48,11 +49,15 @@
     });
   });
 
-  // Destination search. Matches the place name and the region.
+  // Destination search and season filter. Both apply together.
+  // Search matches the place name and the region.
+  // Season buttons match the data-seasons list on each card.
   var searchInput = document.getElementById("searchInput");
+  var seasonButtons = document.querySelectorAll(".season-button");
   var cards = document.querySelectorAll("#cards .card");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
+  var activeSeason = "all";
 
   function filterCards() {
     var query = searchInput.value.trim().toLowerCase();
@@ -61,9 +66,13 @@
     cards.forEach(function (card) {
       var name = card.getAttribute("data-name") || "";
       var region = card.getAttribute("data-region") || "";
-      var matches = query === "" ||
+      var seasons = (card.getAttribute("data-seasons") || "").split(" ");
+      var matchesSearch = query === "" ||
         name.indexOf(query) !== -1 ||
         region.indexOf(query) !== -1;
+      var matchesSeason = activeSeason === "all" ||
+        seasons.indexOf(activeSeason) !== -1;
+      var matches = matchesSearch && matchesSeason;
 
       card.hidden = !matches;
       if (matches) {
@@ -78,7 +87,36 @@
   }
 
   searchInput.addEventListener("input", filterCards);
+
+  seasonButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeSeason = button.getAttribute("data-season") || "all";
+      seasonButtons.forEach(function (other) {
+        var isActive = other === button;
+        other.classList.toggle("active", isActive);
+        other.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      filterCards();
+    });
+  });
+
   filterCards();
+
+  // Back to top button. It appears after scrolling down a little.
+  var backToTop = document.getElementById("backToTop");
+
+  function toggleBackToTop() {
+    var shouldShow = window.scrollY > 400;
+    backToTop.hidden = false;
+    backToTop.classList.toggle("show", shouldShow);
+  }
+
+  window.addEventListener("scroll", toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   // Contact form checks.
   var form = document.getElementById("contactForm");

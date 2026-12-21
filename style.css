@@ -617,3 +617,92 @@ body.dark .hero-scene {
     padding: 22px;
   }
 }
+
+/* Season filter buttons */
+
+.season-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.season-button {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.season-button:hover {
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.season-button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.dark .season-button.active {
+  color: #161c15;
+}
+
+.season-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Back to top button */
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+}
+
+body.dark .back-to-top {
+  color: #161c15;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--green-dark);
+}
+
+body.dark .back-to-top:hover {
+  background: var(--green-dark);
+  color: #161c15;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--earth);
+  outline-offset: 3px;
+}

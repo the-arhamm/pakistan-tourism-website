@@ -1,6 +1,17 @@
+<div align="center">
+
 # Visit Pakistan
 
 A small tourism website about the mountains of northern Pakistan.
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://github.com/the-arhamm/pakistan-tourism-website)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://github.com/the-arhamm/pakistan-tourism-website)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://github.com/the-arhamm/pakistan-tourism-website)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-2E7D32?style=flat-square&logo=githubpages&logoColor=white)](https://the-arhamm.github.io/pakistan-tourism-website/)
+
+**[Open the live demo](https://the-arhamm.github.io/pakistan-tourism-website/)**
+
+</div>
 
 It covers six places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows and Murree. Each place has a short description, its region and the best time to visit. There is also a simple three day trip plan for Hunza.
 
@@ -9,6 +20,8 @@ It covers six places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows and M
 - Hero section with a mountain scene drawn in pure CSS. No images are used anywhere.
 - Destination cards for six places.
 - Search box that filters the cards by place name or region as you type.
+- Season filter buttons. All seasons, Summer, Winter and Spring. They work together with the search box.
+- Back to top button that appears after scrolling.
 - Three day Hunza trip plan.
 - Travel tips section.
 - Contact form with JavaScript validation and a success message.

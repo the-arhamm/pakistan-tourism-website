@@ -56,7 +56,14 @@
     <section class="section" id="destinations">
       <div class="section-head">
         <h2>Destinations</h2>
-        <p>Six places, each with its own feel. Search by name or region.</p>
+        <p>Six places, each with its own feel. Search by name or region, or filter by season.</p>
+      </div>
+
+      <div class="season-row" role="group" aria-label="Filter by season">
+        <button class="season-button active" type="button" data-season="all" aria-pressed="true">All seasons</button>
+        <button class="season-button" type="button" data-season="summer" aria-pressed="false">Summer</button>
+        <button class="season-button" type="button" data-season="winter" aria-pressed="false">Winter</button>
+        <button class="season-button" type="button" data-season="spring" aria-pressed="false">Spring</button>
       </div>
 
       <div class="filter-row">
@@ -67,7 +74,7 @@
 
       <div class="cards" id="cards">
 
-        <article class="card" data-name="hunza" data-region="gilgit-baltistan">
+        <article class="card" data-name="hunza" data-region="gilgit-baltistan" data-seasons="spring summer">
           <div class="card-art art-hunza"><span>Hunza</span></div>
           <div class="card-body">
             <h3>Hunza</h3>
@@ -81,7 +88,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="skardu" data-region="gilgit-baltistan">
+        <article class="card" data-name="skardu" data-region="gilgit-baltistan" data-seasons="spring summer">
           <div class="card-art art-skardu"><span>Skardu</span></div>
           <div class="card-body">
             <h3>Skardu</h3>
@@ -95,7 +102,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="swat" data-region="khyber pakhtunkhwa">
+        <article class="card" data-name="swat" data-region="khyber pakhtunkhwa" data-seasons="spring summer winter">
           <div class="card-art art-swat"><span>Swat</span></div>
           <div class="card-body">
             <h3>Swat</h3>
@@ -109,7 +116,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa">
+        <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa" data-seasons="summer">
           <div class="card-art art-naran"><span>Naran</span></div>
           <div class="card-body">
             <h3>Naran and Kaghan</h3>
@@ -123,7 +130,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan">
+        <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan" data-seasons="summer">
           <div class="card-art art-fairy"><span>Fairy Meadows</span></div>
           <div class="card-body">
             <h3>Fairy Meadows</h3>
@@ -137,7 +144,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="murree" data-region="punjab">
+        <article class="card" data-name="murree" data-region="punjab" data-seasons="spring summer winter">
           <div class="card-art art-murree"><span>Murree</span></div>
           <div class="card-body">
             <h3>Murree</h3>
@@ -277,6 +284,8 @@
     <p>Visit Pakistan. A small guide made with plain HTML, CSS and JavaScript.</p>
     <p>Built by Arham Naeem, Faisalabad, Pakistan.</p>
   </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>&uarr;</button>
 
   <script src="script.js"></script>
 </body>
