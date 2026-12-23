@@ -381,6 +381,8 @@ body.dark .hero-scene {
 .art-naran  { background: linear-gradient(160deg, #8fb8a8 0%, #38665a 70%); }
 .art-fairy  { background: linear-gradient(160deg, #a3c585 0%, #4a7c3a 70%); }
 .art-murree { background: linear-gradient(160deg, #6b8f71 0%, #33482f 70%); }
+.art-chitral { background: linear-gradient(160deg, #9c7a5b 0%, #5a4230 70%); }
+.art-gwadar { background: linear-gradient(160deg, #4f9db8 0%, #1d5c74 70%); }
 
 .card-body {
   padding: 20px 22px 24px;

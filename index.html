@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visit Pakistan - Mountains, Valleys and Old Towns</title>
-  <meta name="description" content="A simple guide to Pakistan's best known mountain destinations. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows and Murree.">
+  <meta name="description" content="A simple guide to Pakistan's best known mountain destinations. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows, Murree, Chitral and Gwadar.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,12 +31,13 @@
 
     <section class="hero">
       <div class="hero-text">
-        <p class="hero-tag">Northern Pakistan</p>
+        <p class="hero-tag">Mountains to Coast</p>
         <h1>Mountains that stay with you long after the trip ends.</h1>
         <p class="hero-intro">
-          Pakistan's north is full of high peaks, cold rivers and quiet valleys.
-          This page is a short guide to six places worth seeing, with the best
-          time to go and a simple three day plan for Hunza.
+          Pakistan runs from high peaks and quiet valleys in the north to a
+          warm coast in the south. This page is a short guide to eight places
+          worth seeing, with the best time to go and a simple three day plan
+          for Hunza.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#destinations">See destinations</a>
@@ -56,7 +57,7 @@
     <section class="section" id="destinations">
       <div class="section-head">
         <h2>Destinations</h2>
-        <p>Six places, each with its own feel. Search by name or region, or filter by season.</p>
+        <p>Eight places, each with its own feel. Search by name or region, or filter by season.</p>
       </div>
 
       <div class="season-row" role="group" aria-label="Filter by season">
@@ -68,7 +69,7 @@
 
       <div class="filter-row">
         <label class="visually-hidden" for="searchInput">Search destinations</label>
-        <input type="search" id="searchInput" placeholder="Search Hunza, Gilgit-Baltistan, Khyber Pakhtunkhwa...">
+        <input type="search" id="searchInput" placeholder="Search Hunza, Chitral, Gwadar, Balochistan...">
         <p class="result-count" id="resultCount"></p>
       </div>
 
@@ -155,6 +156,36 @@
               weekends, so weekdays are calmer. Patriata chairlift is nearby.
             </p>
             <p class="card-meta"><strong>Best time:</strong> All year. Snow in January, mild summers.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="chitral" data-region="khyber pakhtunkhwa" data-seasons="spring summer">
+          <div class="card-art art-chitral"><span>Chitral</span></div>
+          <div class="card-body">
+            <h3>Chitral</h3>
+            <p class="card-region">Khyber Pakhtunkhwa</p>
+            <p>
+              A far valley under Tirich Mir, the highest peak of the Hindu Kush.
+              The Kalash valleys of Bumburet, Rumbur and Birir sit nearby, with
+              their own language, dress and spring festivals. The road in is
+              long, and that keeps the place quiet.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> April to October. Kalash spring festival in May.</p>
+          </div>
+        </article>
+
+        <article class="card" data-name="gwadar" data-region="balochistan" data-seasons="winter spring">
+          <div class="card-art art-gwadar"><span>Gwadar</span></div>
+          <div class="card-body">
+            <h3>Gwadar</h3>
+            <p class="card-region">Balochistan</p>
+            <p>
+              A port town on the Arabian Sea, near the end of the Makran coast.
+              Hammerhead shaped bay, fishing boats at the old harbour and sunset
+              from Koh-e-Batil hill. The drive along the coastal highway, past
+              Ormara and Pasni, is half the trip.
+            </p>
+            <p class="card-meta"><strong>Best time:</strong> November to March. Summers are hot and humid.</p>
           </div>
         </article>
 
@@ -262,6 +293,8 @@
             <option>Naran and Kaghan</option>
             <option>Fairy Meadows</option>
             <option>Murree</option>
+            <option>Chitral</option>
+            <option>Gwadar</option>
             <option>Not sure yet</option>
           </select>
           <p class="error" id="placeError"></p>
