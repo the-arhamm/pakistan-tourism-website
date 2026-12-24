@@ -1,7 +1,7 @@
 // Visit Pakistan
 // Plain JavaScript. No libraries.
-// Jobs: dark mode, mobile menu, destination search and season filter,
-// back to top button, form checks.
+// Jobs: dark mode, mobile menu, destination search, season and region
+// filters, back to top button, form checks.
 
 (function () {
   "use strict";
@@ -49,15 +49,19 @@
     });
   });
 
-  // Destination search and season filter. Both apply together.
+  // Destination search, season filter and region filter.
+  // All three apply together.
   // Search matches the place name and the region.
   // Season buttons match the data-seasons list on each card.
+  // Region buttons match the data-region value on each card.
   var searchInput = document.getElementById("searchInput");
   var seasonButtons = document.querySelectorAll(".season-button");
+  var regionButtons = document.querySelectorAll(".region-button");
   var cards = document.querySelectorAll("#cards .card");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
   var activeSeason = "all";
+  var activeRegion = "all";
 
   function filterCards() {
     var query = searchInput.value.trim().toLowerCase();
@@ -72,7 +76,9 @@
         region.indexOf(query) !== -1;
       var matchesSeason = activeSeason === "all" ||
         seasons.indexOf(activeSeason) !== -1;
-      var matches = matchesSearch && matchesSeason;
+      var matchesRegion = activeRegion === "all" ||
+        region === activeRegion;
+      var matches = matchesSearch && matchesSeason && matchesRegion;
 
       card.hidden = !matches;
       if (matches) {
@@ -92,6 +98,18 @@
     button.addEventListener("click", function () {
       activeSeason = button.getAttribute("data-season") || "all";
       seasonButtons.forEach(function (other) {
+        var isActive = other === button;
+        other.classList.toggle("active", isActive);
+        other.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      filterCards();
+    });
+  });
+
+  regionButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeRegion = button.getAttribute("data-region") || "all";
+      regionButtons.forEach(function (other) {
         var isActive = other === button;
         other.classList.toggle("active", isActive);
         other.setAttribute("aria-pressed", isActive ? "true" : "false");

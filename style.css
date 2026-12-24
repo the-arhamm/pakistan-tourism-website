@@ -620,16 +620,18 @@ body.dark .hero-scene {
   }
 }
 
-/* Season filter buttons */
+/* Season and region filter buttons */
 
-.season-row {
+.season-row,
+.region-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 18px;
 }
 
-.season-button {
+.season-button,
+.region-button {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -642,22 +644,26 @@ body.dark .hero-scene {
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.season-button:hover {
+.season-button:hover,
+.region-button:hover {
   border-color: var(--green);
   color: var(--green-dark);
 }
 
-.season-button.active {
+.season-button.active,
+.region-button.active {
   background: var(--green);
   border-color: var(--green);
   color: #ffffff;
 }
 
-body.dark .season-button.active {
+body.dark .season-button.active,
+.region-button.active {
   color: #161c15;
 }
 
-.season-button:focus-visible {
+.season-button:focus-visible,
+.region-button:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
