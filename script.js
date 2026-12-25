@@ -60,6 +60,7 @@
   var cards = document.querySelectorAll("#cards .card");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
+  var clearFiltersButton = document.getElementById("clearFilters");
   var activeSeason = "all";
   var activeRegion = "all";
 
@@ -90,6 +91,10 @@
       ? "Showing all " + shown + " places"
       : "Showing " + shown + " of " + cards.length + " places";
     noResults.hidden = shown !== 0;
+    if (clearFiltersButton) {
+      clearFiltersButton.hidden =
+        query === "" && activeSeason === "all" && activeRegion === "all";
+    }
   }
 
   searchInput.addEventListener("input", filterCards);
@@ -117,6 +122,26 @@
       filterCards();
     });
   });
+
+  if (clearFiltersButton) {
+    clearFiltersButton.addEventListener("click", function () {
+      searchInput.value = "";
+      activeSeason = "all";
+      activeRegion = "all";
+      seasonButtons.forEach(function (button) {
+        var isActive = button.getAttribute("data-season") === "all";
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      regionButtons.forEach(function (button) {
+        var isActive = button.getAttribute("data-region") === "all";
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      filterCards();
+      searchInput.focus();
+    });
+  }
 
   filterCards();
 

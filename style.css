@@ -631,7 +631,8 @@ body.dark .hero-scene {
 }
 
 .season-button,
-.region-button {
+.region-button,
+.clear-filters {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -645,7 +646,8 @@ body.dark .hero-scene {
 }
 
 .season-button:hover,
-.region-button:hover {
+.region-button:hover,
+.clear-filters:hover {
   border-color: var(--green);
   color: var(--green-dark);
 }
@@ -663,7 +665,8 @@ body.dark .season-button.active,
 }
 
 .season-button:focus-visible,
-.region-button:focus-visible {
+.region-button:focus-visible,
+.clear-filters:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
