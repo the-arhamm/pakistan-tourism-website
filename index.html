@@ -79,13 +79,14 @@
         <label class="visually-hidden" for="searchInput">Search destinations</label>
         <input type="search" id="searchInput" placeholder="Search Hunza, Chitral, Gwadar, Balochistan...">
         <p class="result-count" id="resultCount"></p>
+        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">&#9825; Favorites only</button>
         <button class="clear-filters" id="clearFilters" type="button" hidden>Clear filters</button>
       </div>
 
       <div class="cards" id="cards">
 
         <article class="card" data-name="hunza" data-region="gilgit-baltistan" data-seasons="spring summer">
-          <div class="card-art art-hunza"><span>Hunza</span></div>
+          <div class="card-art art-hunza"><span>Hunza</span><button class="favorite-button" type="button" data-favorite="hunza" aria-pressed="false" aria-label="Save Hunza as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Hunza</h3>
             <p class="card-region">Gilgit-Baltistan</p>
@@ -99,7 +100,7 @@
         </article>
 
         <article class="card" data-name="skardu" data-region="gilgit-baltistan" data-seasons="spring summer">
-          <div class="card-art art-skardu"><span>Skardu</span></div>
+          <div class="card-art art-skardu"><span>Skardu</span><button class="favorite-button" type="button" data-favorite="skardu" aria-pressed="false" aria-label="Save Skardu as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Skardu</h3>
             <p class="card-region">Gilgit-Baltistan</p>
@@ -113,7 +114,7 @@
         </article>
 
         <article class="card" data-name="swat" data-region="khyber pakhtunkhwa" data-seasons="spring summer winter">
-          <div class="card-art art-swat"><span>Swat</span></div>
+          <div class="card-art art-swat"><span>Swat</span><button class="favorite-button" type="button" data-favorite="swat" aria-pressed="false" aria-label="Save Swat as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Swat</h3>
             <p class="card-region">Khyber Pakhtunkhwa</p>
@@ -127,7 +128,7 @@
         </article>
 
         <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa" data-seasons="summer">
-          <div class="card-art art-naran"><span>Naran</span></div>
+          <div class="card-art art-naran"><span>Naran</span><button class="favorite-button" type="button" data-favorite="naran kaghan" aria-pressed="false" aria-label="Save Naran as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Naran and Kaghan</h3>
             <p class="card-region">Khyber Pakhtunkhwa</p>
@@ -141,7 +142,7 @@
         </article>
 
         <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan" data-seasons="summer">
-          <div class="card-art art-fairy"><span>Fairy Meadows</span></div>
+          <div class="card-art art-fairy"><span>Fairy Meadows</span><button class="favorite-button" type="button" data-favorite="fairy meadows" aria-pressed="false" aria-label="Save Fairy Meadows as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Fairy Meadows</h3>
             <p class="card-region">Gilgit-Baltistan</p>
@@ -155,7 +156,7 @@
         </article>
 
         <article class="card" data-name="murree" data-region="punjab" data-seasons="spring summer winter">
-          <div class="card-art art-murree"><span>Murree</span></div>
+          <div class="card-art art-murree"><span>Murree</span><button class="favorite-button" type="button" data-favorite="murree" aria-pressed="false" aria-label="Save Murree as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Murree</h3>
             <p class="card-region">Punjab</p>
@@ -169,7 +170,7 @@
         </article>
 
         <article class="card" data-name="chitral" data-region="khyber pakhtunkhwa" data-seasons="spring summer">
-          <div class="card-art art-chitral"><span>Chitral</span></div>
+          <div class="card-art art-chitral"><span>Chitral</span><button class="favorite-button" type="button" data-favorite="chitral" aria-pressed="false" aria-label="Save Chitral as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Chitral</h3>
             <p class="card-region">Khyber Pakhtunkhwa</p>
@@ -184,7 +185,7 @@
         </article>
 
         <article class="card" data-name="gwadar" data-region="balochistan" data-seasons="winter spring">
-          <div class="card-art art-gwadar"><span>Gwadar</span></div>
+          <div class="card-art art-gwadar"><span>Gwadar</span><button class="favorite-button" type="button" data-favorite="gwadar" aria-pressed="false" aria-label="Save Gwadar as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Gwadar</h3>
             <p class="card-region">Balochistan</p>
@@ -201,7 +202,7 @@
       </div>
 
       <p class="no-results" id="noResults" hidden>
-        No place matches that search. Try Hunza, Swat or Gilgit-Baltistan.
+        No place matches. Try Hunza or Swat, or clear the filters. If Favorites only is on, tap the heart on a place first.
       </p>
     </section>
 

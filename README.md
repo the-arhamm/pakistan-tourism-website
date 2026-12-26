@@ -17,6 +17,8 @@ It covers eight places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows, Mu
 
 ## Features
 
+- Favorite places with a heart button on each card, saved in the browser, plus a Favorites only filter that works with search, season and region filters
+
 - Hero section with a mountain scene drawn in pure CSS. No images are used anywhere.
 - Destination cards for eight places, including Chitral in the Hindu Kush and Gwadar on the coast.
 - Search box that filters the cards by place name or region as you type.

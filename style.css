@@ -717,3 +717,11 @@ body.dark .back-to-top:hover {
   outline: 2px solid var(--earth);
   outline-offset: 3px;
 }
+
+/* Favorites */
+.card-art { position: relative; }
+.favorite-button { position: absolute; top: .6rem; right: .6rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(0,0,0,.35); color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.favorite-button:hover, .favorite-button:focus-visible { background: rgba(0,0,0,.55); outline: 2px solid #fff; outline-offset: 2px; }
+.favorite-button.active { background: #c62828; border-color: #ffcdd2; }
+.favorites-toggle { padding: .55rem 1rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.favorites-toggle.active { background: #c62828; border-color: #c62828; color: #fff; }

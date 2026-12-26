@@ -63,6 +63,45 @@
   var clearFiltersButton = document.getElementById("clearFilters");
   var activeSeason = "all";
   var activeRegion = "all";
+  var favoritesOnly = false;
+  var favoritesToggle = document.getElementById("favoritesToggle");
+  var favoriteButtons = document.querySelectorAll(".favorite-button");
+  var favorites = [];
+  try {
+    favorites = JSON.parse(localStorage.getItem("visit-pakistan-favorites") || "[]");
+    if (!Array.isArray(favorites)) { favorites = []; }
+  } catch (e) { favorites = []; }
+
+  function saveFavorites() {
+    try { localStorage.setItem("visit-pakistan-favorites", JSON.stringify(favorites)); } catch (e) {}
+  }
+  function paintFavorites() {
+    favoriteButtons.forEach(function (button) {
+      var isFav = favorites.indexOf(button.getAttribute("data-favorite")) !== -1;
+      button.classList.toggle("active", isFav);
+      button.setAttribute("aria-pressed", isFav ? "true" : "false");
+      button.innerHTML = isFav ? "&#9829;" : "&#9825;";
+    });
+    if (favoritesToggle) {
+      favoritesToggle.classList.toggle("active", favoritesOnly);
+      favoritesToggle.setAttribute("aria-pressed", favoritesOnly ? "true" : "false");
+      favoritesToggle.innerHTML = (favoritesOnly ? "&#9829;" : "&#9825;") +
+        " Favorites only (" + favorites.length + ")";
+    }
+  }
+  favoriteButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var name = button.getAttribute("data-favorite");
+      var i = favorites.indexOf(name);
+      if (i === -1) { favorites.push(name); } else { favorites.splice(i, 1); }
+      saveFavorites(); paintFavorites(); filterCards();
+    });
+  });
+  if (favoritesToggle) {
+    favoritesToggle.addEventListener("click", function () {
+      favoritesOnly = !favoritesOnly; paintFavorites(); filterCards();
+    });
+  }
 
   function filterCards() {
     var query = searchInput.value.trim().toLowerCase();
@@ -79,7 +118,8 @@
         seasons.indexOf(activeSeason) !== -1;
       var matchesRegion = activeRegion === "all" ||
         region === activeRegion;
-      var matches = matchesSearch && matchesSeason && matchesRegion;
+      var matchesFavorite = !favoritesOnly || favorites.indexOf(name) !== -1;
+      var matches = matchesSearch && matchesSeason && matchesRegion && matchesFavorite;
 
       card.hidden = !matches;
       if (matches) {
@@ -93,7 +133,7 @@
     noResults.hidden = shown !== 0;
     if (clearFiltersButton) {
       clearFiltersButton.hidden =
-        query === "" && activeSeason === "all" && activeRegion === "all";
+        query === "" && activeSeason === "all" && activeRegion === "all" && !favoritesOnly;
     }
   }
 
@@ -128,6 +168,8 @@
       searchInput.value = "";
       activeSeason = "all";
       activeRegion = "all";
+      favoritesOnly = false;
+      paintFavorites();
       seasonButtons.forEach(function (button) {
         var isActive = button.getAttribute("data-season") === "all";
         button.classList.toggle("active", isActive);
@@ -143,6 +185,7 @@
     });
   }
 
+  paintFavorites();
   filterCards();
 
   // Back to top button. It appears after scrolling down a little.
