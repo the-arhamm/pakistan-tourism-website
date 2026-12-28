@@ -23,6 +23,7 @@ It covers eight places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows, Mu
 - Destination cards for eight places, including Chitral in the Hindu Kush and Gwadar on the coast.
 - Search box that filters the cards by place name or region as you type.
 - Season filter buttons. All seasons, Summer, Winter and Spring. They work together with the search box.
+- Best time to visit filter. Pick a month and only the places whose best time includes that month stay on the page. It works together with search, season, region, favorites and sorting, and Clear filters resets it to Any month.
 - Region filter buttons. All regions, Gilgit-Baltistan, Khyber Pakhtunkhwa, Punjab and Balochistan. They work together with the search box and the season filter.
 - Sort control for the destination cards. Default, Name A-Z, Name Z-A and Region A-Z. It works together with the search box, the season and region filters and the Favorites only filter, and Clear filters resets it to Default.
 - Back to top button that appears after scrolling.

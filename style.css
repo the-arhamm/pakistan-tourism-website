@@ -341,7 +341,8 @@ body.dark .hero-scene {
   font-size: 0.95rem;
 }
 
-.sort-control {
+.sort-control,
+.month-control {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -350,7 +351,8 @@ body.dark .hero-scene {
   font-weight: 600;
 }
 
-.sort-control select {
+.sort-control select,
+.month-control select {
   padding: 9px 14px;
   font-size: 0.95rem;
   font-family: inherit;
@@ -362,11 +364,13 @@ body.dark .hero-scene {
   cursor: pointer;
 }
 
-.sort-control select:hover {
+.sort-control select:hover,
+.month-control select:hover {
   border-color: var(--green);
 }
 
-.sort-control select:focus-visible {
+.sort-control select:focus-visible,
+.month-control select:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }

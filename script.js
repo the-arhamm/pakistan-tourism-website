@@ -1,7 +1,7 @@
 // Visit Pakistan
 // Plain JavaScript. No libraries.
-// Jobs: dark mode, mobile menu, destination search, season and region
-// filters, card sorting, back to top button, form checks.
+// Jobs: dark mode, mobile menu, destination search, season, region
+// and best month filters, card sorting, back to top button, form checks.
 
 (function () {
   "use strict";
@@ -49,24 +49,27 @@
     });
   });
 
-  // Destination search, season filter, region filter and sorting.
+  // Destination search, season, region and best month filters, and sorting.
   // All of them apply together: cards are reordered first, then the
   // filters hide the ones that do not match.
   // Search matches the place name and the region.
   // Season buttons match the data-seasons list on each card.
   // Region buttons match the data-region value on each card.
+  // The month select matches the data-months list on each card.
   var searchInput = document.getElementById("searchInput");
   var seasonButtons = document.querySelectorAll(".season-button");
   var regionButtons = document.querySelectorAll(".region-button");
   var cardsContainer = document.getElementById("cards");
   var cards = document.querySelectorAll("#cards .card");
   var sortSelect = document.getElementById("sortSelect");
+  var monthSelect = document.getElementById("monthSelect");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
   var clearFiltersButton = document.getElementById("clearFilters");
   var activeSeason = "all";
   var activeRegion = "all";
   var activeSort = "default";
+  var activeMonth = "all";
 
   // Remember the order the cards start in, so Default can restore it.
   var defaultOrder = [];
@@ -156,8 +159,12 @@
         seasons.indexOf(activeSeason) !== -1;
       var matchesRegion = activeRegion === "all" ||
         region === activeRegion;
+      var months = (card.getAttribute("data-months") || "").split(" ");
+      var matchesMonth = activeMonth === "all" ||
+        months.indexOf(activeMonth) !== -1;
       var matchesFavorite = !favoritesOnly || favorites.indexOf(name) !== -1;
-      var matches = matchesSearch && matchesSeason && matchesRegion && matchesFavorite;
+      var matches = matchesSearch && matchesSeason && matchesRegion &&
+        matchesMonth && matchesFavorite;
 
       card.hidden = !matches;
       if (matches) {
@@ -172,11 +179,18 @@
     if (clearFiltersButton) {
       clearFiltersButton.hidden =
         query === "" && activeSeason === "all" && activeRegion === "all" &&
-        !favoritesOnly && activeSort === "default";
+        activeMonth === "all" && !favoritesOnly && activeSort === "default";
     }
   }
 
   searchInput.addEventListener("input", filterCards);
+
+  if (monthSelect) {
+    monthSelect.addEventListener("change", function () {
+      activeMonth = monthSelect.value || "all";
+      filterCards();
+    });
+  }
 
   if (sortSelect) {
     sortSelect.addEventListener("change", function () {
@@ -215,6 +229,10 @@
       activeSeason = "all";
       activeRegion = "all";
       activeSort = "default";
+      activeMonth = "all";
+      if (monthSelect) {
+        monthSelect.value = "all";
+      }
       if (sortSelect) {
         sortSelect.value = "default";
       }

@@ -57,7 +57,7 @@
     <section class="section" id="destinations">
       <div class="section-head">
         <h2>Destinations</h2>
-        <p>Eight places, each with its own feel. Search by name, filter by season and region, or sort the cards.</p>
+        <p>Eight places, each with its own feel. Search by name, filter by season, region or best month to visit, or sort the cards.</p>
       </div>
 
       <div class="season-row" role="group" aria-label="Filter by season">
@@ -88,13 +88,31 @@
             <option value="region-asc">Region A-Z</option>
           </select>
         </span>
+        <span class="month-control">
+          <label for="monthSelect">Best in</label>
+          <select id="monthSelect">
+            <option value="all">Any month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </span>
         <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">&#9825; Favorites only</button>
         <button class="clear-filters" id="clearFilters" type="button" hidden>Clear filters</button>
       </div>
 
       <div class="cards" id="cards">
 
-        <article class="card" data-name="hunza" data-region="gilgit-baltistan" data-seasons="spring summer">
+        <article class="card" data-name="hunza" data-region="gilgit-baltistan" data-seasons="spring summer" data-months="4 5 6 7 8 9 10">
           <div class="card-art art-hunza"><span>Hunza</span><button class="favorite-button" type="button" data-favorite="hunza" aria-pressed="false" aria-label="Save Hunza as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Hunza</h3>
@@ -108,7 +126,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="skardu" data-region="gilgit-baltistan" data-seasons="spring summer">
+        <article class="card" data-name="skardu" data-region="gilgit-baltistan" data-seasons="spring summer" data-months="5 6 7 8 9">
           <div class="card-art art-skardu"><span>Skardu</span><button class="favorite-button" type="button" data-favorite="skardu" aria-pressed="false" aria-label="Save Skardu as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Skardu</h3>
@@ -122,7 +140,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="swat" data-region="khyber pakhtunkhwa" data-seasons="spring summer winter">
+        <article class="card" data-name="swat" data-region="khyber pakhtunkhwa" data-seasons="spring summer winter" data-months="1 2 3 4 5 6 7 8 9 10 12">
           <div class="card-art art-swat"><span>Swat</span><button class="favorite-button" type="button" data-favorite="swat" aria-pressed="false" aria-label="Save Swat as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Swat</h3>
@@ -136,7 +154,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa" data-seasons="summer">
+        <article class="card" data-name="naran kaghan" data-region="khyber pakhtunkhwa" data-seasons="summer" data-months="6 7 8 9">
           <div class="card-art art-naran"><span>Naran</span><button class="favorite-button" type="button" data-favorite="naran kaghan" aria-pressed="false" aria-label="Save Naran as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Naran and Kaghan</h3>
@@ -150,7 +168,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan" data-seasons="summer">
+        <article class="card" data-name="fairy meadows" data-region="gilgit-baltistan" data-seasons="summer" data-months="6 7 8 9">
           <div class="card-art art-fairy"><span>Fairy Meadows</span><button class="favorite-button" type="button" data-favorite="fairy meadows" aria-pressed="false" aria-label="Save Fairy Meadows as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Fairy Meadows</h3>
@@ -164,7 +182,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="murree" data-region="punjab" data-seasons="spring summer winter">
+        <article class="card" data-name="murree" data-region="punjab" data-seasons="spring summer winter" data-months="1 2 3 4 5 6 7 8 9 10 11 12">
           <div class="card-art art-murree"><span>Murree</span><button class="favorite-button" type="button" data-favorite="murree" aria-pressed="false" aria-label="Save Murree as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Murree</h3>
@@ -178,7 +196,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="chitral" data-region="khyber pakhtunkhwa" data-seasons="spring summer">
+        <article class="card" data-name="chitral" data-region="khyber pakhtunkhwa" data-seasons="spring summer" data-months="4 5 6 7 8 9 10">
           <div class="card-art art-chitral"><span>Chitral</span><button class="favorite-button" type="button" data-favorite="chitral" aria-pressed="false" aria-label="Save Chitral as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Chitral</h3>
@@ -193,7 +211,7 @@
           </div>
         </article>
 
-        <article class="card" data-name="gwadar" data-region="balochistan" data-seasons="winter spring">
+        <article class="card" data-name="gwadar" data-region="balochistan" data-seasons="winter spring" data-months="1 2 3 11 12">
           <div class="card-art art-gwadar"><span>Gwadar</span><button class="favorite-button" type="button" data-favorite="gwadar" aria-pressed="false" aria-label="Save Gwadar as favorite" title="Save as favorite">&#9825;</button></div>
           <div class="card-body">
             <h3>Gwadar</h3>
