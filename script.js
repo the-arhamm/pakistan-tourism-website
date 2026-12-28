@@ -1,7 +1,7 @@
 // Visit Pakistan
 // Plain JavaScript. No libraries.
 // Jobs: dark mode, mobile menu, destination search, season and region
-// filters, back to top button, form checks.
+// filters, card sorting, back to top button, form checks.
 
 (function () {
   "use strict";
@@ -49,20 +49,57 @@
     });
   });
 
-  // Destination search, season filter and region filter.
-  // All three apply together.
+  // Destination search, season filter, region filter and sorting.
+  // All of them apply together: cards are reordered first, then the
+  // filters hide the ones that do not match.
   // Search matches the place name and the region.
   // Season buttons match the data-seasons list on each card.
   // Region buttons match the data-region value on each card.
   var searchInput = document.getElementById("searchInput");
   var seasonButtons = document.querySelectorAll(".season-button");
   var regionButtons = document.querySelectorAll(".region-button");
+  var cardsContainer = document.getElementById("cards");
   var cards = document.querySelectorAll("#cards .card");
+  var sortSelect = document.getElementById("sortSelect");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
   var clearFiltersButton = document.getElementById("clearFilters");
   var activeSeason = "all";
   var activeRegion = "all";
+  var activeSort = "default";
+
+  // Remember the order the cards start in, so Default can restore it.
+  var defaultOrder = [];
+  cards.forEach(function (card) {
+    defaultOrder.push(card);
+  });
+
+  function cardText(card, selector) {
+    var el = card.querySelector(selector);
+    return el ? el.textContent.trim().toLowerCase() : "";
+  }
+
+  function sortCards() {
+    var ordered = defaultOrder.slice();
+    if (activeSort === "name-asc" || activeSort === "name-desc") {
+      ordered.sort(function (a, b) {
+        var result = cardText(a, "h3").localeCompare(cardText(b, "h3"));
+        return activeSort === "name-desc" ? -result : result;
+      });
+    } else if (activeSort === "region-asc") {
+      ordered.sort(function (a, b) {
+        var byRegion = cardText(a, ".card-region")
+          .localeCompare(cardText(b, ".card-region"));
+        if (byRegion !== 0) {
+          return byRegion;
+        }
+        return cardText(a, "h3").localeCompare(cardText(b, "h3"));
+      });
+    }
+    ordered.forEach(function (card) {
+      cardsContainer.appendChild(card);
+    });
+  }
   var favoritesOnly = false;
   var favoritesToggle = document.getElementById("favoritesToggle");
   var favoriteButtons = document.querySelectorAll(".favorite-button");
@@ -104,6 +141,7 @@
   }
 
   function filterCards() {
+    sortCards();
     var query = searchInput.value.trim().toLowerCase();
     var shown = 0;
 
@@ -133,11 +171,19 @@
     noResults.hidden = shown !== 0;
     if (clearFiltersButton) {
       clearFiltersButton.hidden =
-        query === "" && activeSeason === "all" && activeRegion === "all" && !favoritesOnly;
+        query === "" && activeSeason === "all" && activeRegion === "all" &&
+        !favoritesOnly && activeSort === "default";
     }
   }
 
   searchInput.addEventListener("input", filterCards);
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      activeSort = sortSelect.value || "default";
+      filterCards();
+    });
+  }
 
   seasonButtons.forEach(function (button) {
     button.addEventListener("click", function () {
@@ -168,6 +214,10 @@
       searchInput.value = "";
       activeSeason = "all";
       activeRegion = "all";
+      activeSort = "default";
+      if (sortSelect) {
+        sortSelect.value = "default";
+      }
       favoritesOnly = false;
       paintFavorites();
       seasonButtons.forEach(function (button) {

@@ -57,7 +57,7 @@
     <section class="section" id="destinations">
       <div class="section-head">
         <h2>Destinations</h2>
-        <p>Eight places, each with its own feel. Search by name, or filter by season and region.</p>
+        <p>Eight places, each with its own feel. Search by name, filter by season and region, or sort the cards.</p>
       </div>
 
       <div class="season-row" role="group" aria-label="Filter by season">
@@ -79,6 +79,15 @@
         <label class="visually-hidden" for="searchInput">Search destinations</label>
         <input type="search" id="searchInput" placeholder="Search Hunza, Chitral, Gwadar, Balochistan...">
         <p class="result-count" id="resultCount"></p>
+        <span class="sort-control">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="name-asc">Name A-Z</option>
+            <option value="name-desc">Name Z-A</option>
+            <option value="region-asc">Region A-Z</option>
+          </select>
+        </span>
         <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">&#9825; Favorites only</button>
         <button class="clear-filters" id="clearFilters" type="button" hidden>Clear filters</button>
       </div>
