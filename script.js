@@ -1,7 +1,8 @@
 // Visit Pakistan
 // Plain JavaScript. No libraries.
 // Jobs: dark mode, mobile menu, destination search, season, region
-// and best month filters, card sorting, back to top button, form checks.
+// and best month filters, card sorting, surprise place picker,
+// back to top button, form checks.
 
 (function () {
   "use strict";
@@ -167,6 +168,7 @@
         matchesMonth && matchesFavorite;
 
       card.hidden = !matches;
+      card.classList.remove("highlight");
       if (matches) {
         shown += 1;
       }
@@ -250,6 +252,48 @@
       });
       filterCards();
       searchInput.focus();
+    });
+  }
+
+  // Surprise me: pick a random place from the cards currently shown,
+  // so it respects the search and filters already applied.
+  var surpriseButton = document.getElementById("surpriseButton");
+  var surpriseStatus = document.getElementById("surpriseStatus");
+  var surpriseTimer = null;
+
+  if (surpriseButton) {
+    surpriseButton.addEventListener("click", function () {
+      var visible = [];
+      cards.forEach(function (card) {
+        card.classList.remove("highlight");
+        if (!card.hidden) {
+          visible.push(card);
+        }
+      });
+
+      if (visible.length === 0) {
+        if (surpriseStatus) {
+          surpriseStatus.textContent = "No place to pick. Clear the filters first.";
+        }
+        return;
+      }
+
+      var pick = visible[Math.floor(Math.random() * visible.length)];
+      pick.classList.add("highlight");
+      pick.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (surpriseStatus) {
+        var heading = pick.querySelector("h3");
+        surpriseStatus.textContent = "Surprise pick: " +
+          (heading ? heading.textContent.trim() : "one of the places shown") + ".";
+      }
+
+      if (surpriseTimer) {
+        clearTimeout(surpriseTimer);
+      }
+      surpriseTimer = setTimeout(function () {
+        pick.classList.remove("highlight");
+      }, 3000);
     });
   }
 
