@@ -774,7 +774,10 @@ body.dark .back-to-top:hover {
 .footer-note a { color: inherit; }
 
 /* Surprise me picker */
-.surprise-button { padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: transparent; color: var(--green); cursor: pointer; font: inherit; font-weight: 600; }
-.surprise-button:hover { background: var(--green-soft); }
-.surprise-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.surprise-button,
+.best-this-month-button { padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: transparent; color: var(--green); cursor: pointer; font: inherit; font-weight: 600; }
+.surprise-button:hover,
+.best-this-month-button:hover { background: var(--green-soft); }
+.surprise-button:focus-visible,
+.best-this-month-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .card.highlight { outline: 3px solid var(--earth); outline-offset: 3px; }

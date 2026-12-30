@@ -64,6 +64,7 @@
   var cards = document.querySelectorAll("#cards .card");
   var sortSelect = document.getElementById("sortSelect");
   var monthSelect = document.getElementById("monthSelect");
+  var bestThisMonthButton = document.getElementById("bestThisMonthButton");
   var resultCount = document.getElementById("resultCount");
   var noResults = document.getElementById("noResults");
   var clearFiltersButton = document.getElementById("clearFilters");
@@ -190,6 +191,19 @@
   if (monthSelect) {
     monthSelect.addEventListener("change", function () {
       activeMonth = monthSelect.value || "all";
+      filterCards();
+    });
+  }
+
+  // Best this month: set the best time filter to the current month
+  // in one click. It works with the other filters, and Clear filters
+  // resets it back to Any month.
+  if (bestThisMonthButton) {
+    bestThisMonthButton.addEventListener("click", function () {
+      activeMonth = String(new Date().getMonth() + 1);
+      if (monthSelect) {
+        monthSelect.value = activeMonth;
+      }
       filterCards();
     });
   }
