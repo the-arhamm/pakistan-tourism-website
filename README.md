@@ -28,6 +28,7 @@ It covers eight places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows, Mu
 - Sort control for the destination cards. Default, Name A-Z, Name Z-A and Region A-Z. It works together with the search box, the season and region filters and the Favorites only filter, and Clear filters resets it to Default.
 - Best this month button that sets the best time filter to the current month in one click. It works together with search and the other filters, and Clear filters resets it to Any month.
 - Surprise me button that picks a random place from the cards currently shown, so it respects the search and filters, scrolls to it and highlights it briefly.
+- Copy favorites list button that copies your favorite places, with regions, as plain text. It stays disabled until you save a favorite.
 - Back to top button that appears after scrolling.
 - Three day Hunza trip plan.
 - Travel tips section.

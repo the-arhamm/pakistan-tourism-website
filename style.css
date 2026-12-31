@@ -775,9 +775,13 @@ body.dark .back-to-top:hover {
 
 /* Surprise me picker */
 .surprise-button,
+.copy-favorites-button,
 .best-this-month-button { padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: transparent; color: var(--green); cursor: pointer; font: inherit; font-weight: 600; }
 .surprise-button:hover,
+.copy-favorites-button:hover:not(:disabled),
 .best-this-month-button:hover { background: var(--green-soft); }
+.copy-favorites-button:disabled { opacity: .45; cursor: not-allowed; }
 .surprise-button:focus-visible,
+.copy-favorites-button:focus-visible,
 .best-this-month-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .card.highlight { outline: 3px solid var(--earth); outline-offset: 3px; }

@@ -107,6 +107,8 @@
   }
   var favoritesOnly = false;
   var favoritesToggle = document.getElementById("favoritesToggle");
+  var copyFavoritesButton = document.getElementById("copyFavoritesButton");
+  var copyFavoritesStatus = document.getElementById("copyFavoritesStatus");
   var favoriteButtons = document.querySelectorAll(".favorite-button");
   var favorites = [];
   try {
@@ -130,6 +132,9 @@
       favoritesToggle.innerHTML = (favoritesOnly ? "&#9829;" : "&#9825;") +
         " Favorites only (" + favorites.length + ")";
     }
+    if (copyFavoritesButton) {
+      copyFavoritesButton.disabled = favorites.length === 0;
+    }
   }
   favoriteButtons.forEach(function (button) {
     button.addEventListener("click", function () {
@@ -142,6 +147,50 @@
   if (favoritesToggle) {
     favoritesToggle.addEventListener("click", function () {
       favoritesOnly = !favoritesOnly; paintFavorites(); filterCards();
+    });
+  }
+
+  // Copy the favorite places as a plain list, name and region,
+  // ready to paste into a message or a trip note.
+  if (copyFavoritesButton) {
+    copyFavoritesButton.addEventListener("click", function () {
+      var lines = [];
+      cards.forEach(function (card) {
+        if (favorites.indexOf(card.getAttribute("data-name")) !== -1) {
+          var title = card.querySelector("h3");
+          var region = card.querySelector(".card-region");
+          lines.push("- " + (title ? title.textContent.trim() : "") +
+            (region ? " (" + region.textContent.trim() + ")" : ""));
+        }
+      });
+      if (lines.length === 0) { return; }
+      var text = "My favorite places in Pakistan:\n" + lines.join("\n");
+      function done(ok) {
+        if (copyFavoritesStatus) {
+          copyFavoritesStatus.textContent = ok
+            ? "Favorites list copied."
+            : "Copy failed. Your browser blocked it.";
+        }
+        copyFavoritesButton.textContent = ok ? "Copied" : "Copy favorites list";
+        window.setTimeout(function () {
+          copyFavoritesButton.textContent = "Copy favorites list";
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); },
+          function () { done(false); }
+        );
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        done(copied);
+      }
     });
   }
 
