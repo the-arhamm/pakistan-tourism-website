@@ -21,6 +21,7 @@
     <nav class="main-nav" id="mainNav">
       <a href="#destinations">Destinations</a>
       <a href="#trip-plan">Trip Plan</a>
+      <a href="#budget">Budget</a>
       <a href="#tips">Travel Tips</a>
       <a href="#contact">Contact</a>
       <button class="theme-button" id="themeButton" type="button">Dark mode</button>
@@ -274,7 +275,49 @@
       </div>
     </section>
 
-    <section class="section" id="tips">
+    <section class="section" id="budget">
+      <div class="section-head">
+        <h2>Trip budget estimator</h2>
+        <p>Pick a place, days and people. You get a rough total in PKR for stay, food and local travel.</p>
+      </div>
+
+      <div class="budget-box">
+        <div class="budget-fields">
+          <div class="field">
+            <label for="budgetDestination">Destination</label>
+            <select id="budgetDestination">
+              <option value="Hunza" data-cost="12000" data-type="remote mountain valley">Hunza</option>
+              <option value="Skardu" data-cost="13000" data-type="remote mountain town">Skardu</option>
+              <option value="Swat" data-cost="9000" data-type="green valley">Swat</option>
+              <option value="Naran and Kaghan" data-cost="10000" data-type="mountain valley">Naran and Kaghan</option>
+              <option value="Fairy Meadows" data-cost="15000" data-type="remote trekking area">Fairy Meadows</option>
+              <option value="Murree" data-cost="8000" data-type="hill station">Murree</option>
+              <option value="Chitral" data-cost="11000" data-type="far mountain valley">Chitral</option>
+              <option value="Gwadar" data-cost="10000" data-type="coastal town">Gwadar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budgetDays">Days</label>
+            <input type="number" id="budgetDays" min="1" max="30" step="1" value="3" inputmode="numeric">
+          </div>
+
+          <div class="field">
+            <label for="budgetPeople">People</label>
+            <input type="number" id="budgetPeople" min="1" max="20" step="1" value="2" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="budget-result" aria-live="polite">
+          <p class="budget-total-label">Rough total</p>
+          <p class="budget-total" id="budgetTotal">PKR 72,000</p>
+          <p class="budget-detail" id="budgetDetail"></p>
+          <p class="budget-note">Rough estimate only. It covers a simple stay, food and local travel at the destination. Travel to the destination, shopping and luxury hotels are not included. Real prices change by season and place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="tips">
       <div class="section-head">
         <h2>Travel tips</h2>
         <p>Small things that make northern trips easier.</p>
@@ -300,7 +343,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
       <div class="section-head">
         <h2>Ask about a trip</h2>
         <p>Planning a visit and not sure where to start. Send a message.</p>

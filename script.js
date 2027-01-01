@@ -363,6 +363,52 @@
   paintFavorites();
   filterCards();
 
+
+  // Trip budget estimator. Rough per person per day cost in PKR,
+  // set by destination type in the select options.
+  var budgetDestination = document.getElementById("budgetDestination");
+  var budgetDays = document.getElementById("budgetDays");
+  var budgetPeople = document.getElementById("budgetPeople");
+  var budgetTotal = document.getElementById("budgetTotal");
+  var budgetDetail = document.getElementById("budgetDetail");
+
+  function formatPKR(amount) {
+    return "PKR " + amount.toLocaleString("en-PK");
+  }
+
+  function wholeNumber(input, min, max) {
+    var value = Math.floor(Number(input.value));
+    if (!isFinite(value) || value < min) {
+      return min;
+    }
+    return Math.min(value, max);
+  }
+
+  function updateBudget() {
+    if (!budgetDestination || !budgetDays || !budgetPeople || !budgetTotal || !budgetDetail) {
+      return;
+    }
+    var option = budgetDestination.options[budgetDestination.selectedIndex];
+    var perDay = Number(option.getAttribute("data-cost")) || 0;
+    var type = option.getAttribute("data-type") || "destination";
+    var days = wholeNumber(budgetDays, 1, 30);
+    var people = wholeNumber(budgetPeople, 1, 20);
+    var total = perDay * days * people;
+
+    budgetTotal.textContent = formatPKR(total);
+    budgetDetail.textContent = option.value + " is a " + type + ". About " +
+      formatPKR(perDay) + " per person per day, for " + days +
+      (days === 1 ? " day" : " days") + " and " + people +
+      (people === 1 ? " person." : " people.");
+  }
+
+  if (budgetDestination && budgetDays && budgetPeople) {
+    budgetDestination.addEventListener("change", updateBudget);
+    budgetDays.addEventListener("input", updateBudget);
+    budgetPeople.addEventListener("input", updateBudget);
+    updateBudget();
+  }
+
   // Back to top button. It appears after scrolling down a little.
   var backToTop = document.getElementById("backToTop");
 

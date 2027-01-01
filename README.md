@@ -31,6 +31,7 @@ It covers eight places. Hunza, Skardu, Swat, Naran and Kaghan, Fairy Meadows, Mu
 - Copy favorites list button that copies your favorite places, with regions, as plain text. It stays disabled until you save a favorite.
 - Back to top button that appears after scrolling.
 - Three day Hunza trip plan.
+- Trip budget estimator. Choose a destination, days and people to see a rough total in PKR, based on a per person per day cost for that kind of destination. It is clearly marked as a rough estimate and does not include travel to the destination.
 - Travel tips section.
 - Contact form with JavaScript validation and a success message.
 - Dark mode toggle. The choice is remembered for the next visit.
