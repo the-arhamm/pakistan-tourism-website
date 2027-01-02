@@ -425,6 +425,53 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+
+  // Packing checklist, ticks saved in the browser.
+  var packingChecks = Array.prototype.slice.call(
+    document.querySelectorAll(".packing-check"));
+  var packingProgress = document.getElementById("packingProgress");
+  var packingReset = document.getElementById("packingReset");
+
+  if (packingChecks.length && packingProgress && packingReset) {
+    var packed = [];
+    try {
+      packed = JSON.parse(localStorage.getItem("visit-pakistan-packing") || "[]");
+      if (!Array.isArray(packed)) { packed = []; }
+    } catch (e) { packed = []; }
+
+    function paintPacking() {
+      var done = 0;
+      packingChecks.forEach(function (check) {
+        check.checked = packed.indexOf(check.value) !== -1;
+        if (check.checked) { done += 1; }
+      });
+      packingProgress.textContent = done === packingChecks.length
+        ? "All " + packingChecks.length + " things packed. You are ready to go."
+        : done + " of " + packingChecks.length + " things packed.";
+      packingReset.disabled = done === 0;
+    }
+
+    packingChecks.forEach(function (check) {
+      check.addEventListener("change", function () {
+        packed = packingChecks.filter(function (other) {
+          return other.checked;
+        }).map(function (other) { return other.value; });
+        try {
+          localStorage.setItem("visit-pakistan-packing", JSON.stringify(packed));
+        } catch (e) {}
+        paintPacking();
+      });
+    });
+
+    packingReset.addEventListener("click", function () {
+      packed = [];
+      try { localStorage.removeItem("visit-pakistan-packing"); } catch (e) {}
+      paintPacking();
+    });
+
+    paintPacking();
+  }
+
   // Contact form checks.
   var form = document.getElementById("contactForm");
   var success = document.getElementById("formSuccess");

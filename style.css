@@ -799,3 +799,108 @@ body.dark .back-to-top:hover {
   .budget-box { grid-template-columns: 1fr; padding: 22px; }
   .budget-fields { grid-template-columns: 1fr; }
 }
+
+/* Packing checklist */
+
+.packing-box {
+  max-width: 980px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.packing-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 28px;
+}
+
+.packing-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.packing-item:hover {
+  background: var(--green-soft);
+}
+
+.packing-check {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.packing-item strong {
+  display: block;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+}
+
+.packing-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.packing-check:checked + span strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.packing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.packing-progress {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.packing-reset {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.packing-reset:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.packing-reset:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.packing-reset:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .packing-box { padding: 22px; }
+}

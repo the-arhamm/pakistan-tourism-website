@@ -23,6 +23,7 @@
       <a href="#trip-plan">Trip Plan</a>
       <a href="#budget">Budget</a>
       <a href="#tips">Travel Tips</a>
+      <a href="#packing">Packing</a>
       <a href="#contact">Contact</a>
       <button class="theme-button" id="themeButton" type="button">Dark mode</button>
     </nav>
@@ -343,7 +344,35 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section" id="packing">
+      <div class="section-head">
+        <h2>Packing checklist</h2>
+        <p>A short list for a northern trip. Tick things off as you pack. Your ticks stay saved in this browser.</p>
+      </div>
+
+      <div class="packing-box">
+        <ul class="packing-list">
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="warm-jacket"><span><strong>Warm jacket and layers</strong><small>Nights stay cold in the mountains, even in June.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="walking-shoes"><span><strong>Comfortable walking shoes</strong><small>Broken in shoes, not new ones, for village lanes and short treks.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="rain-cover"><span><strong>Rain jacket or umbrella</strong><small>Mountain weather changes fast, especially in Swat and Naran.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="sunscreen"><span><strong>Sunscreen and sunglasses</strong><small>Sun is strong at height, even when the air feels cool.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="water-bottle"><span><strong>Water bottle</strong><small>Refill in towns. Long drives have few stops.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="cash"><span><strong>Cash in small notes</strong><small>Cards work in big towns only. Jeep drivers take cash.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="power-bank"><span><strong>Power bank and charger</strong><small>Load shedding is common and long drives drain the phone.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="medicines"><span><strong>Basic medicines</strong><small>Headache, stomach and motion sickness tablets, plus your own daily medicine.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="cnic-copies"><span><strong>CNIC and copies of documents</strong><small>Check posts on northern roads ask for ID. Keep copies separate.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="snacks"><span><strong>Dry snacks</strong><small>Dates, nuts or biscuits for road delays and landslides.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="torch"><span><strong>Small torch</strong><small>Useful in villages and guest houses when power goes.</small></span></label></li>
+          <li><label class="packing-item"><input type="checkbox" class="packing-check" value="modest-clothes"><span><strong>Modest clothes for villages</strong><small>Dress respectfully in villages and ask before photos of people.</small></span></label></li>
+        </ul>
+        <div class="packing-actions">
+          <p class="packing-progress" id="packingProgress" aria-live="polite"></p>
+          <button class="packing-reset" id="packingReset" type="button">Reset checklist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
       <div class="section-head">
         <h2>Ask about a trip</h2>
         <p>Planning a visit and not sure where to start. Send a message.</p>
